@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jinjo J – Cybersecurity Portfolio</title>
+<meta name="description" content="Jinjo J – entry-level cybersecurity professional focused on SOC operations, threat analysis, vulnerability assessment and penetration testing.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#020804; --surface:rgba(4,18,9,.86); --ink:#D2FFDD; --muted:#7DBF92; --line:#15472A;
+  --accent:#00FF66; --accent-ink:#021006; --alert:#FF3B3B; --panel:#000000; --panel-ink:#B6F5C8;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Figtree",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+#rain{position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.28;pointer-events:none}
+h1{text-shadow:0 0 28px rgba(0,255,102,.45)}
+h1::after{content:"_";color:var(--accent);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.panel{box-shadow:0 0 0 1px var(--line),0 0 50px -12px rgba(0,255,102,.35)}
+.btn{border-color:var(--accent)}
+.btn.primary{box-shadow:0 0 22px -4px rgba(0,255,102,.6)}
+.job::before{box-shadow:0 0 0 4px var(--bg),0 0 14px var(--accent)}
+.ach li{background:rgba(0,255,102,.08);color:var(--ink);border:1px solid var(--accent)}
+.panel-bar,.row{border-color:#15472A}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.logo{font:800 1.2rem var(--display);text-decoration:none;letter-spacing:-.02em}
+nav{display:flex;gap:1.4rem;font-size:.95rem;font-weight:500}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+section{padding:5.5rem 0 0}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.05}
+h1{font-size:clamp(3.2rem,9vw,6.6rem);font-weight:800}
+h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;margin-bottom:2rem}
+h3{font-size:1.3rem;font-weight:700;line-height:1.25}
+.hero{padding-top:4.5rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.role{font:500 1.05rem var(--mono);color:var(--accent);margin-bottom:1.2rem}
+.lead{color:var(--muted);max-width:34rem;margin:1.6rem 0 2rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;padding:.8rem 1.4rem;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--ink);transition:transform .15s}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-2px)}
+.panel{background:var(--panel);color:var(--panel-ink);border-radius:14px;overflow:hidden;font:400 .85rem/1.6 var(--mono);box-shadow:0 24px 60px -24px rgba(15,30,48,.55)}
+.panel-bar{display:flex;gap:.45rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid #22344A;color:#8FA3B8}
+.panel-bar i{width:10px;height:10px;border-radius:50%;background:#33475E}
+.panel-bar span{margin-left:.5rem}
+.log{padding:1rem 1.1rem 1.2rem;min-height:20rem}
+.row{display:block;padding:.55rem 0;border-bottom:1px dashed #22344A;opacity:0;transform:translateY(6px);transition:.5s}
+.row.in{opacity:1;transform:none}
+.row b{color:#fff;font-weight:500}
+.tag{display:inline-block;padding:0 .45rem;border-radius:4px;background:var(--alert);color:#fff;font-size:.75rem;margin-right:.5rem}
+.tag.m{background:#C98A1B}.tag.l{background:#2F8F6B}
+.note{color:#7F93A8;padding-top:.8rem;display:block;opacity:0;transition:.5s .2s}
+.note.in{opacity:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:4rem}
+.stats div{background:var(--surface);padding:1.3rem 1.4rem}
+.stats strong{display:block;font:800 2rem var(--display);letter-spacing:-.02em}
+.stats span{color:var(--muted);font-size:.92rem}
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem}
+.about p{color:var(--muted);font-size:1.15rem;max-width:40rem}
+.timeline{border-left:2px solid var(--line);margin-left:.5rem}
+.job{position:relative;padding:0 0 2.6rem 2rem}
+.job::before{content:"";position:absolute;left:-8px;top:.45rem;width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.job .when{font:500 .9rem var(--mono);color:var(--muted)}
+.job .org{color:var(--accent);font-weight:600;margin:.2rem 0 .8rem}
+.job ul{padding-left:1.1rem;color:var(--muted);max-width:46rem}
+.job li{margin-bottom:.4rem}
+.projects{display:grid;gap:1.2rem}
+.proj{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.8rem;display:grid;grid-template-columns:.8fr 1.2fr;gap:1.5rem;transition:border-color .2s}
+.proj:hover{border-color:var(--accent)}
+.proj ul{padding-left:1.1rem;color:var(--muted)}
+.proj li{margin-bottom:.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.9rem}
+.chips span{font:500 .8rem var(--mono);padding:.2rem .6rem;border:1px solid var(--line);border-radius:999px;color:var(--muted)}
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.5rem}
+.skill h3{margin-bottom:.2rem;font-size:1.1rem}
+.skill .chips{margin-top:.8rem}
+.skill .chips span{color:var(--ink)}
+.ach{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.ach li{background:var(--ink);color:var(--bg);border-radius:16px;padding:1.6rem;font-size:1.05rem}
+.edu{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.edu p{color:var(--muted)}
+.contact{text-align:left}
+.contact a.mail{font:800 clamp(1.6rem,5vw,3.4rem) var(--display);letter-spacing:-.03em;text-decoration:none;border-bottom:4px solid var(--accent);word-break:break-all}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+footer{margin-top:6rem;border-top:1px solid var(--line);padding:1.6rem 0;color:var(--muted);font-size:.92rem}
+@media (max-width:860px){
+  nav{display:none}
+  .hero,.about,.proj{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .skills,.ach{grid-template-columns:1fr}
+  section{padding-top:4rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.row,.note{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Jinjo J</a>
+    <nav aria-label="Primary">
+      <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="role">SOC Analyst · VAPT · Threat Analysis</p>
+      <h1>Jinjo J</h1>
+      <p class="lead">Cybersecurity professional with strong interests in Threat Analysis, Incident Response, Security Monitoring, Vulnerability Assessment, and SOC Operations.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="panel" aria-label="Illustrative example of a Windows log triage mapped to MITRE ATT&CK">
+      <div class="panel-bar"><i></i><i></i><i></i><span>triage – windows event logs</span></div>
+      <div class="log" id="log">
+        <span class="row"><span class="tag">high</span><b>T1110</b> Brute Force<br>Repeated failed logons (Event 4625) from one source</span>
+        <span class="row"><span class="tag">high</span><b>T1078</b> Valid Accounts<br>Successful logon (Event 4624) after the failures</span>
+        <span class="row"><span class="tag m">med</span><b>T1059.001</b> PowerShell<br>Encoded command started (Event 4688)</span>
+        <span class="row"><span class="tag l">low</span><b>T1087</b> Account Discovery<br>Local account enumeration</span>
+        <span class="note">Illustrative example of how my Threat Analysis Toolkit maps Windows events to MITRE ATT&amp;CK.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div><strong>3</strong><span>Cybersecurity internships and trainee roles</span></div>
+    <div><strong>3</strong><span>Security projects built</span></div>
+    <div><strong>4+</strong><span>Web vulnerabilities reported</span></div>
+    <div><strong>8.3</strong><span>CGPA, B.Tech IT</span></div>
+  </div>
+</div>
+
+<section id="about"><div class="wrap about">
+  <h2>About me</h2>
+  <div>
+    <p>Highly motivated cybersecurity professional with strong interests in Threat Analysis, Incident Response, Security Monitoring, Vulnerability Assessment, and SOC Operations. Passionate about continuously enhancing technical skills and gaining hands-on experience in threat detection, log analysis, security investigation, and cybersecurity operations.</p>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <h2>Experience</h2>
+  <div class="timeline">
+    <article class="job">
+      <p class="when">2026</p>
+      <h3>Cybersecurity &amp; Networking Intern</h3>
+      <p class="org">Besant Technologies</p>
+      <ul>
+        <li>Performed red team oriented activities including reconnaissance, resource enumeration, and information gathering techniques in a controlled learning environment.</li>
+        <li>Demonstrated the usage of cybersecurity tools such as Nmap, Wireshark, Bettercap, Burp Suite, John the Ripper, Enum4linux, and OSINT tools for security assessment and analysis.</li>
+        <li>Gained practical exposure to Windows and Linux privilege escalation concepts, enumeration techniques, and exploitation methodologies.</li>
+        <li>Learned cryptography fundamentals, password security concepts, and secure communication techniques.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <p class="when">2025</p>
+      <h3>Ethical Hacking &amp; Penetration Testing Trainee</h3>
+      <p class="org">IT Desk</p>
+      <ul>
+        <li>Learned the fundamentals of ethical hacking, penetration testing, and cybersecurity assessment methodologies.</li>
+        <li>Gained practical exposure to web application security testing and vulnerability identification techniques. Worked with tools such as Burp Suite, Nmap, Nessus, and Metasploit in a training environment.</li>
+        <li>Developed an understanding of OWASP Top 10 vulnerabilities, reconnaissance techniques, and network security concepts.</li>
+      </ul>
+    </article>
+    <article class="job">
+      <p class="when">2024</p>
+      <h3>Cybersecurity Intern</h3>
+      <p class="org">Centre for Development of Advanced Computing</p>
+      <ul>
+        <li>Gained foundational knowledge in cybersecurity concepts, network security, and security best practices.</li>
+        <li>Learned vulnerability assessment, web application security basics, and cybersecurity analysis techniques.</li>
+        <li>Developed an understanding of threat analysis, ethical hacking fundamentals, and cybersecurity workflows.</li>
+        <li>Improved analytical and problem-solving skills through hands-on cybersecurity exercises and security-related tasks.</li>
+      </ul>
+    </article>
+  </div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <h2>Projects</h2>
+  <div class="projects">
+    <article class="proj">
+      <div><h3>Threat Analysis Toolkit</h3><div class="chips"><span>Windows Event Logs</span><span>MITRE ATT&amp;CK</span><span>Dashboard</span></div></div>
+      <ul>
+        <li>Built a cybersecurity analysis toolkit to analyse compromised Windows system logs and identify suspicious activities through threat pattern analysis.</li>
+        <li>The system processes and investigates Windows event logs, maps identified attack patterns with the MITRE ATT&amp;CK framework.</li>
+        <li>The system visualizes the results through a security dashboard for threat analysis and incident investigation.</li>
+      </ul>
+    </article>
+    <article class="proj">
+      <div><h3>Firewall Log Analysis System</h3><div class="chips"><span>Log Parsing</span><span>SOC Monitoring</span><span>Network Threats</span></div></div>
+      <ul>
+        <li>Designed a firewall log monitoring and analysis system to identify unauthorized access attempts, suspicious IP activity, and abnormal traffic behaviour.</li>
+        <li>Parsed and analysed firewall logs to generate actionable security insights and support SOC monitoring activities.</li>
+        <li>The project focused on improving visibility into network threats and enhancing security monitoring processes.</li>
+      </ul>
+    </article>
+    <article class="proj">
+      <div><h3>Malicious URL Identifier</h3><div class="chips"><span>Python</span><span>Flask</span><span>Threat Intelligence</span></div></div>
+      <ul>
+        <li>Developed a web-based cybersecurity application using Python and Flask to detect malicious and phishing URLs through blacklist and threat intelligence analysis.</li>
+        <li>Implemented URL validation, threat categorization, and real-time scanning features with a user-friendly interface inspired by modern threat analysis platforms.</li>
+        <li>The system helps identify suspicious domains and improve safe web browsing practices.</li>
+      </ul>
+    </article>
+  </div>
+  <div class="links"><a class="btn" href="https://github.com/jinjo-j" target="_blank" rel="noopener">See all on GitHub</a></div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill"><h3>SOC &amp; Blue Team</h3><div class="chips"><span>SIEM Fundamentals</span><span>Security Monitoring</span><span>Threat Detection</span><span>Log Analysis</span><span>Event Investigation</span><span>Incident Response Fundamentals</span><span>Threat Intelligence</span><span>Threat Hunting Fundamentals</span></div></div>
+    <div class="skill"><h3>SIEM &amp; Security Tools</h3><div class="chips"><span>Splunk</span><span>Wireshark</span><span>TCPdump</span><span>FTK Imager</span></div></div>
+    <div class="skill"><h3>Vulnerability Assessment</h3><div class="chips"><span>Nmap</span><span>Nessus</span><span>Burp Suite</span><span>OWASP ZAP</span><span>Metasploit</span><span>SQLmap</span></div></div>
+    <div class="skill"><h3>Networking</h3><div class="chips"><span>TCP/IP</span><span>DNS</span><span>DHCP</span><span>HTTP/HTTPS</span><span>Firewalls</span><span>VPN</span><span>Network Traffic Analysis</span><span>Network Reconnaissance</span></div></div>
+    <div class="skill"><h3>Endpoint &amp; Digital Forensics</h3><div class="chips"><span>Windows Event Logs</span><span>Windows and Linux Security Fundamentals</span><span>Digital Forensics</span></div></div>
+    <div class="skill"><h3>Frameworks</h3><div class="chips"><span>MITRE ATT&amp;CK</span><span>Cyber Kill Chain</span><span>OWASP Top 10</span></div></div>
+    <div class="skill"><h3>Operating Systems</h3><div class="chips"><span>Windows</span><span>Kali Linux</span><span>Parrot OS</span><span>Ubuntu</span></div></div>
+  </div>
+</div></section>
+
+<section id="achievements"><div class="wrap">
+  <h2>Achievements</h2>
+  <ul class="ach">
+    <li>Identified and reported multiple web application vulnerabilities, including XSS, CORS misconfiguration, OTP bypass, and HTML injection.</li>
+    <li>Participated in the Smart India Hackathon twice, contributing to problem-solving and cybersecurity focused teamwork.</li>
+  </ul>
+</div></section>
+
+<section id="education"><div class="wrap">
+  <h2>Education</h2>
+  <div class="edu">
+    <div><h3>Bachelor of Technology</h3><p>Information Technology – Specialization in Cybersecurity &amp; Forensics</p><p>Noorul Islam Centre for Higher Education</p></div>
+    <div><p>2022–2026</p><p>CGPA: 8.3</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap contact">
+  <h2>Let's talk</h2>
+  <a class="mail" href="mailto:jjinjo124@gmail.com">jjinjo124@gmail.com</a>
+  <div class="links">
+    <a class="btn primary" href="https://www.linkedin.com/in/jinjo-j/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/jinjo-j" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="tel:+916385931903">+91 6385931903</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Jinjo J · Kanyakumari, Tamilnadu, India</div></footer>
+
+<script>
+(function(){
+  var rows=document.querySelectorAll('#log .row,#log .note'),i=0;
+  function next(){ if(i<rows.length){rows[i++].classList.add('in');setTimeout(next,650);} }
+  setTimeout(next,400);
+})();
+(function(){
+  var c=document.getElementById('rain'),x=c.getContext('2d'),chars='01ABCDEF{}[]<>/\\$#%&*+=',size=16,cols,drops;
+  function fit(){c.width=innerWidth;c.height=innerHeight;cols=Math.ceil(c.width/size);drops=Array.from({length:cols},function(){return Math.random()*-50});}
+  fit();addEventListener('resize',fit);
+  function draw(){
+    x.fillStyle='rgba(2,8,4,.12)';x.fillRect(0,0,c.width,c.height);
+    x.fillStyle='#00FF66';x.font=size+'px monospace';
+    for(var i=0;i<cols;i++){
+      x.fillText(chars[Math.floor(Math.random()*chars.length)],i*size,drops[i]*size);
+      if(drops[i]*size>c.height&&Math.random()>.975)drops[i]=0;
+      drops[i]++;
+    }
+  }
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw();return;}
+  setInterval(draw,60);
+})();
+</script>
+</body>
+</html>
